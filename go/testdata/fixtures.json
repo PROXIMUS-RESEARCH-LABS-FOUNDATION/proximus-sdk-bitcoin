@@ -1,0 +1,264 @@
+{
+  "cases": [
+    {
+      "name": "bitcoin_0",
+      "input": {
+        "request_id": "bitcoin_0",
+        "origin": "https://merchant.example",
+        "network": "mainnet",
+        "wallet_type": "legacy",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      },
+      "expected": {
+        "request_id": "bitcoin_0",
+        "origin": "https://merchant.example",
+        "network": "bitcoin",
+        "action_type": "wallet_signature",
+        "account": "wallet_01",
+        "payload": {
+          "psbt": "cHNidP8A",
+          "outputs": [
+            {
+              "address": "bc1q_example",
+              "satoshis": "100000"
+            }
+          ]
+        },
+        "context": {
+          "bitcoin_network": "mainnet",
+          "wallet_type": "legacy",
+          "adapter_version": "0.2.0-alpha.1"
+        }
+      }
+    },
+    {
+      "name": "bitcoin_1",
+      "input": {
+        "request_id": "bitcoin_1",
+        "origin": "https://merchant.example",
+        "network": "testnet",
+        "wallet_type": "nested-segwit",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      },
+      "expected": {
+        "request_id": "bitcoin_1",
+        "origin": "https://merchant.example",
+        "network": "bitcoin",
+        "action_type": "wallet_signature",
+        "account": "wallet_01",
+        "payload": {
+          "psbt": "cHNidP8A",
+          "outputs": [
+            {
+              "address": "bc1q_example",
+              "satoshis": "100000"
+            }
+          ]
+        },
+        "context": {
+          "bitcoin_network": "testnet",
+          "wallet_type": "nested-segwit",
+          "adapter_version": "0.2.0-alpha.1"
+        }
+      }
+    },
+    {
+      "name": "bitcoin_2",
+      "input": {
+        "request_id": "bitcoin_2",
+        "origin": "https://merchant.example",
+        "network": "testnet",
+        "wallet_type": "native-segwit",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      },
+      "expected": {
+        "request_id": "bitcoin_2",
+        "origin": "https://merchant.example",
+        "network": "bitcoin",
+        "action_type": "wallet_signature",
+        "account": "wallet_01",
+        "payload": {
+          "psbt": "cHNidP8A",
+          "outputs": [
+            {
+              "address": "bc1q_example",
+              "satoshis": "100000"
+            }
+          ]
+        },
+        "context": {
+          "bitcoin_network": "testnet",
+          "wallet_type": "native-segwit",
+          "adapter_version": "0.2.0-alpha.1"
+        }
+      }
+    },
+    {
+      "name": "bitcoin_3",
+      "input": {
+        "request_id": "bitcoin_3",
+        "origin": "https://merchant.example",
+        "network": "testnet",
+        "wallet_type": "taproot",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      },
+      "expected": {
+        "request_id": "bitcoin_3",
+        "origin": "https://merchant.example",
+        "network": "bitcoin",
+        "action_type": "wallet_signature",
+        "account": "wallet_01",
+        "payload": {
+          "psbt": "cHNidP8A",
+          "outputs": [
+            {
+              "address": "bc1q_example",
+              "satoshis": "100000"
+            }
+          ]
+        },
+        "context": {
+          "bitcoin_network": "testnet",
+          "wallet_type": "taproot",
+          "adapter_version": "0.2.0-alpha.1"
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "bad_id",
+      "input": {
+        "request_id": "bad/id",
+        "origin": "https://merchant.example",
+        "network": "mainnet",
+        "wallet_type": "legacy",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bad_origin",
+      "input": {
+        "request_id": "bitcoin_0",
+        "origin": "file:///tmp/test",
+        "network": "mainnet",
+        "wallet_type": "legacy",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bad_psbt",
+      "input": {
+        "request_id": "bitcoin_0",
+        "origin": "https://merchant.example",
+        "network": "mainnet",
+        "wallet_type": "legacy",
+        "account": "wallet_01",
+        "psbt": "AQID",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "too_many_satoshis",
+      "input": {
+        "request_id": "bitcoin_0",
+        "origin": "https://merchant.example",
+        "network": "mainnet",
+        "wallet_type": "legacy",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "2100000000000001"
+          }
+        ]
+      }
+    },
+    {
+      "name": "total_supply",
+      "input": {
+        "request_id": "bitcoin_0",
+        "origin": "https://merchant.example",
+        "network": "mainnet",
+        "wallet_type": "legacy",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "x",
+            "satoshis": "2100000000000000"
+          },
+          {
+            "address": "y",
+            "satoshis": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown_wallet",
+      "input": {
+        "request_id": "bitcoin_0",
+        "origin": "https://merchant.example",
+        "network": "mainnet",
+        "wallet_type": "other",
+        "account": "wallet_01",
+        "psbt": "cHNidP8A",
+        "outputs": [
+          {
+            "address": "bc1q_example",
+            "satoshis": "100000"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+//! Proximus bitcoin SDK. Backend secrets only; configurable hosted or self-hosted API.
+mod bitcoin;
+#[allow(dead_code)]
+mod core;
+pub use bitcoin::*;
+pub use core::*;

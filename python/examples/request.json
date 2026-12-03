@@ -1,0 +1,14 @@
+{
+  "request_id": "bitcoin_0",
+  "origin": "https://merchant.example",
+  "network": "mainnet",
+  "wallet_type": "legacy",
+  "account": "wallet_01",
+  "psbt": "cHNidP8A",
+  "outputs": [
+    {
+      "address": "bc1q_example",
+      "satoshis": "100000"
+    }
+  ]
+}

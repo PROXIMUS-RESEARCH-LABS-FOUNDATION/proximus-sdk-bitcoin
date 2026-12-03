@@ -1,3 +1,4 @@
+import {authorization} from './authorization.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { WALLET_TYPES, bitcoinAction, derivationPath, reviewAndSignPsbt } from '../dist/esm/index.js';
@@ -15,7 +16,7 @@ test('rejects malformed PSBT, unsafe amounts and unknown wallet types', () => {
 });
 test('does not sign challenged PSBT and signs exact reviewed bytes on allow', async () => {
   let signed;
-  const review = verdict => async action => ({ ok: true, request_id: action.request_id, analysis_status: 'completed', environment: 'sandbox', risk_score: 0, verdict });
+  const review = verdict => async action => authorization(action, verdict);
   await assert.rejects(reviewAndSignPsbt(payment, review('challenge'), async psbt => { signed = psbt; }));
   assert.equal(signed, undefined);
   await reviewAndSignPsbt(payment, review('allow'), async psbt => { signed = psbt; return 'signed-by-wallet'; });

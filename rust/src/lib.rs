@@ -4,3 +4,6 @@ mod bitcoin;
 mod core;
 pub use bitcoin::*;
 pub use core::*;
+
+mod protection;
+pub use protection::*;

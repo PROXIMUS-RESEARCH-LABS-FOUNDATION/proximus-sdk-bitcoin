@@ -19,3 +19,6 @@ from .bitcoin import (
     derivation_path,
     review_and_sign_psbt,
 )
+
+from .core import require_executable
+from .core import with_context

@@ -25,7 +25,7 @@ export function bitcoinAction(input: BitcoinPayment): ReviewAction {
   if (!Array.isArray(input.outputs) || !input.outputs.length || input.outputs.length > 256) throw new ProximusError("Provide 1-256 decoded outputs.", "VALIDATION");
   const outputs = input.outputs.map(o => ({ address: text(o.address, "output address"), satoshis: integer(o.satoshis, "satoshis", 2100000000000000n) }));
   if (outputs.reduce((sum, o) => sum + BigInt(o.satoshis), 0n) > 2100000000000000n) throw new ProximusError("Outputs exceed Bitcoin supply.", "VALIDATION");
-  return validateAction({ request_id: input.requestId, origin: input.origin, network: "bitcoin", action_type: "wallet_signature", account: input.account, payload: { psbt: input.psbt, outputs }, context: { bitcoin_network: input.network, wallet_type: input.walletType, adapter_version: "0.2.0-alpha.1" } });
+  return validateAction({ request_id: input.requestId, origin: input.origin, network: "bitcoin", action_type: "wallet_signature", account: input.account, payload: { psbt: input.psbt, outputs }, context: { bitcoin_network: input.network, wallet_type: input.walletType, adapter_version: "0.2.0-alpha.2" } });
 }
 /** Use an authenticated backend reviewer in apps. The signer must decode and verify the PSBT itself. */
 export function reviewAndSignPsbt<T>(input: BitcoinPayment, reviewer: Reviewer, sign: (psbt: string) => Promise<T>, options?: RequestOptions) {

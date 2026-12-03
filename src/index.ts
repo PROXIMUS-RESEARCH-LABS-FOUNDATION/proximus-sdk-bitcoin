@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 PROXIMUS Research Labs Foundation
 export * from "./core.js";
+export * from "./payment.js";
 import { base64Bytes, createClient, integer, oneOf, ProximusError, reviewAndExecute, text, validateAction, type ClientOptions, type RequestOptions, type Reviewer, type ReviewAction } from "./core.js";
 export const WALLET_TYPES = ["legacy", "nested-segwit", "native-segwit", "taproot"] as const;
 export type WalletType = typeof WALLET_TYPES[number];

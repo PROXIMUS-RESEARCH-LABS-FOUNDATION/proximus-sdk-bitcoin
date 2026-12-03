@@ -53,7 +53,7 @@ console.log(review.verdict);
 
 Use `bitcoinAction(input)` to build a review envelope. In a frontend, `reviewAndSignPsbt(input, reviewer, signPsbt)` calls your existing wallet only after allow. The reviewer is your authenticated backend, not a browser client holding a Proximus key.
 
-The alpha checks base64 encoding and PSBT magic only. It does NOT fully parse a PSBT, verify address checksums/network, bind supplied output metadata to the PSBT, resolve UTXOs, estimate fees or validate scripts. Your wallet/backend must perform those checks. PSBT v0/v2 parsing and vendor/hardware adapters are follow-up work. Do not treat caller-supplied outputs as verified evidence.
+The local action builder checks encoding and envelope fields. The hosted engine parses PSBT v0 and v2 maps, binds standard output scripts to supplied addresses and checks supported sighash restrictions and v2 locktime constraints. Call `client.capabilities()` for current checks. UTXO ownership, change ownership, full fee analysis and hardware-wallet policy remain separate wallet checks. Keep the reviewed PSBT bytes unchanged through the execution claim and signing callback.
 
 Standards: [BIP 44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki), [49](https://github.com/bitcoin/bips/blob/master/bip-0049.mediawiki), [84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki), [86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki), [174](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki).
 

@@ -1,5 +1,5 @@
 {
-  "name": "@proximus/sdk-bitcoin",
+  "name": "@proximuslabs/sdk-bitcoin",
   "version": "0.2.0-alpha.2",
   "description": "Proximus bitcoin API integration SDK - alpha",
   "type": "module",

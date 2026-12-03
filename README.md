@@ -1,6 +1,6 @@
 # Proximus Bitcoin SDK
 
-`@proximus/sdk-bitcoin` - `0.2.0-alpha.2`
+`@proximuslabs/sdk-bitcoin` - `0.2.0-alpha.2`
 
 API-first integration foundation from PROXIMUS Research Labs Foundation. Use the hosted API or a gateway on your own infrastructure. This is an unaudited alpha, not a complete wallet, payment processor or security engine.
 
@@ -32,13 +32,13 @@ For hosted workflows, see [testing tutorials](https://www.proximus.sh/documentat
 Install the SDK in your application:
 
 ```sh
-npm install @proximus/sdk-bitcoin@0.2.0-alpha.2
+npm install @proximuslabs/sdk-bitcoin@0.2.0-alpha.2
 ```
 
 A direct public download is also available:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximus-sdk-bitcoin-0.2.0-alpha.2.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-bitcoin-0.2.0-alpha.2.tgz
 ```
 
 Create an API key in your PROXIMUS dashboard and pass it to the client. The SDK connects to `https://api.proximus.sh` by default. Customers do not deploy the security engine.
@@ -46,7 +46,7 @@ Create an API key in your PROXIMUS dashboard and pass it to the client. The SDK 
 ## Server quickstart
 
 ```js
-import { createBitcoinClient, requireAllow } from "@proximus/sdk-bitcoin";
+import { createBitcoinClient, requireAllow } from "@proximuslabs/sdk-bitcoin";
 
 const client = createBitcoinClient({
   apiKey: process.env.PROXIMUS_API_KEY,

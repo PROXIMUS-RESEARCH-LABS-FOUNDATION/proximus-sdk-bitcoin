@@ -1,5 +1,5 @@
 // Run on your backend with real validated inputs. No signing or charging occurs.
-import { createBitcoinClient, requireAllow } from "@proximus/sdk-bitcoin";
+import { createBitcoinClient, requireAllow } from "@proximuslabs/sdk-bitcoin";
 
 const client = createBitcoinClient({
   apiKey: process.env.PROXIMUS_API_KEY,
